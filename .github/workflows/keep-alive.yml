@@ -1,0 +1,16 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query comments table
+        run: |
+          curl -s "https://dlcpoyjqizkbfnxgygte.supabase.co/rest/v1/comments?select=id&limit=1" \
+            -H "apikey: sb_publishable_p0nnsmpqqQL153zQZM3FpQ_q3kUz1zF" \
+            -H "Authorization: Bearer sb_publishable_p0nnsmpqqQL153zQZM3FpQ_q3kUz1zF"
